@@ -1,0 +1,217 @@
+/* E.Studio - Premium Beauty Studio & Bridal Makeup Salon */
+/* Custom Luxury Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-bg-primary: #FEFBFC;
+  --color-bg-secondary: #FDF2F7;
+  --color-accent-pink: #D85E8C;
+  --color-rose-gold: #D8B07A;
+  --color-highlight: #F9DCE8;
+  --color-card: #FFFFFF;
+  --color-text-main: #2E2E2E;
+  --color-text-muted: #6F6F6F;
+  --color-border: #F2DCE6;
+  
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-accent: 'Space Grotesk', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Base Editorial Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-pink);
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(242, 220, 230, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(216, 94, 140, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--color-accent-pink);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(216, 94, 140, 0.15);
+}
+
+/* Premium Gradient Utilities */
+.gradient-primary {
+  background: linear-gradient(135deg, #FEFBFC 0%, #FDF2F7 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent-pink) 0%, #B2466F 100%);
+}
+
+.gradient-rose-gold {
+  background: linear-gradient(135deg, var(--color-rose-gold) 0%, #BE9662 100%);
+}
+
+.gradient-soft-glow {
+  background: radial-gradient(circle at 10% 20%, rgba(249, 220, 232, 0.4) 0%, rgba(254, 251, 252, 0) 60%);
+}
+
+/* Animated Border Highlight */
+.luxury-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.luxury-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #BE9662 0%, var(--color-rose-gold) 100%);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+.luxury-btn:hover::before {
+  opacity: 1;
+}
+
+/* Custom Interactive Services Overlay */
+.service-icon-bg {
+  background: radial-gradient(circle, rgba(249,220,232,0.6) 0%, rgba(253,242,247,0.1) 70%);
+}
+
+/* Text Accent */
+.text-luxury {
+  background: linear-gradient(135deg, #2E2E2E 30%, var(--color-accent-pink) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Keyframes & Scroll Reveals */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.reveal-element {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-element.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Modal/Drawer styling for service details */
+.custom-modal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+
+.custom-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.custom-modal-content {
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.custom-modal.active .custom-modal-content {
+  transform: scale(1);
+}
+
+/* Map Wrapper for Premium Styling */
+.map-wrapper {
+  filter: grayscale(0.2) contrast(1.1);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 15px 35px -15px rgba(216, 94, 140, 0.1);
+}
+
+/* Aesthetic Placeholder Graphics */
+.editorial-graphic {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.editorial-graphic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(46, 46, 46, 0.8) 0%, rgba(46, 46, 46, 0.2) 60%, rgba(254, 251, 252, 0) 100%);
+}
